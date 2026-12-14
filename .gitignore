@@ -1,0 +1,7 @@
+data/*.faiss
+data/*.db
+logs/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

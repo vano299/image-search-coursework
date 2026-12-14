@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+sentence-transformers
+faiss-cpu
+gradio
+pillow
+numpy
+requests
