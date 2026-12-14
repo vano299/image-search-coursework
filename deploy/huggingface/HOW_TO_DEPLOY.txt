@@ -1,0 +1,8 @@
+Папка deploy/huggingface — файлы для бесплатного Space на Hugging Face.
+
+Соберите отдельную папку space/ со следующим содержимым:
+  space/Dockerfile, space/start.sh, space/README.md   <- из deploy/huggingface
+  space/requirements.txt                              <- из корня проекта
+  space/src/                                          <- из корня проекта
+  space/data/index.faiss, space/data/meta.db          <- из Colab
+Затем загрузите папку space в Space (подробности в инструкции).
