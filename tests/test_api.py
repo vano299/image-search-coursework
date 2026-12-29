@@ -2,6 +2,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from src import config
 from src.api import app
 
 
@@ -22,7 +23,9 @@ class BrokenEngine(FakeEngine):
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch, tmp_path):
+    # журнал тестовых запросов пишется во временную папку, а не в рабочий logs/
+    monkeypatch.setattr(config, "LOG_DIR", tmp_path)
     app.state.engine = FakeEngine()
     with TestClient(app) as test_client:
         yield test_client

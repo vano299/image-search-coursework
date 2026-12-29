@@ -36,7 +36,7 @@ def search_ui(query, top_k):
     gallery = []
     for hit in data["hits"]:
         image = Image.open(io.BytesIO(base64.b64decode(hit["thumbnail_b64"])))
-        gallery.append((image, f"{hit['title'][:70]} · сходство {hit['score']:.2f}"))
+        gallery.append((image, f"{hit['score']:.2f} · {hit['title'][:70]}"))
 
     if not gallery:
         return [], "Ничего не найдено. Попробуйте переформулировать запрос."
@@ -47,7 +47,7 @@ with gr.Blocks(title="Семантический поиск изображени
     gr.Markdown(
         "# Семантический поиск изображений товаров\n"
         "Опишите товар текстом (по-русски или по-английски) — сервис найдёт наиболее "
-        "похожие фотографии. Число рядом с названием — сходство запроса и изображения (CLIP)."
+        "похожие фотографии. Число в начале подписи — сходство запроса и изображения (CLIP)."
     )
     with gr.Row():
         query = gr.Textbox(label="Описание товара", placeholder="например: чёрная кожаная сумка на плечо", scale=4)
