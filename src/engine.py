@@ -27,7 +27,15 @@ class SearchEngine:
                     f"image_search на Google Drive и положите их в {data_dir}."
                 )
 
-        self.index = faiss.read_index(str(index_path))
+        try:
+            self.index = faiss.read_index(str(index_path))
+        except RuntimeError:
+            # На Windows FAISS может не открыть файл, если в пути есть кириллица:
+            # читаем файл средствами Python и разбираем индекс из памяти.
+            import numpy as np
+
+            with open(index_path, "rb") as f:
+                self.index = faiss.deserialize_index(np.frombuffer(f.read(), dtype=np.uint8))
         try:  # для сжатого индекса IVF выставляем число просматриваемых списков
             faiss.extract_index_ivf(self.index).nprobe = nprobe
         except Exception:
